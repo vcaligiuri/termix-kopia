@@ -1,0 +1,144 @@
+{
+  "tab": {
+    "title": "Kopia",
+    "empty": "No snapshots found.",
+    "error": "Could not connect to Kopia."
+  },
+  "permissions": {
+    "use": {
+      "title": "Use Kopia Backups",
+      "description": "View Kopia repository status, list snapshots, and trigger backups."
+    },
+    "download": {
+      "title": "Download files",
+      "description": "Preview and download files from snapshots."
+    },
+    "manage": {
+      "title": "Manage backups",
+      "description": "Start snapshots and mount or unmount them."
+    }
+  },
+  "settings": {
+    "admin": {
+      "kopiaBin": {
+        "label": "Kopia Binary",
+        "description": "Path to the kopia CLI executable on the Termix host."
+      },
+      "configFile": {
+        "label": "Kopia Config File",
+        "description": "Optional path to repository.config if not using the default user config."
+      },
+      "repo3Name": {
+        "label": "3rd Repo Name",
+        "description": "Optional display name for a third Kopia server."
+      },
+      "repo3Url": {
+        "label": "3rd Repo API URL",
+        "description": "Optional base HTTP URL for a third Kopia server (e.g. http://kopia-host:51517)."
+      },
+      "repo3Password": {
+        "label": "3rd Repo Password",
+        "description": "Optional server password for the third Kopia server."
+      },
+      "kopiaRepo1Label": {
+        "label": "Repository 1 name",
+        "description": "Shown on the tab button."
+      },
+      "kopiaRepo1Url": {
+        "label": "Repository 1 server URL",
+        "description": "For example http://kopia-server:51515"
+      },
+      "kopiaRepo1User": {
+        "label": "Repository 1 username",
+        "description": "Kopia server username."
+      },
+      "kopiaRepo1Pass": {
+        "label": "Repository 1 password",
+        "description": "Kopia server password."
+      },
+      "kopiaRepo2Label": {
+        "label": "Repository 2 name",
+        "description": "Shown on the tab button."
+      },
+      "kopiaRepo2Url": {
+        "label": "Repository 2 server URL",
+        "description": "For example http://kopia-server:51515"
+      },
+      "kopiaRepo2User": {
+        "label": "Repository 2 username",
+        "description": "Kopia server username."
+      },
+      "kopiaRepo2Pass": {
+        "label": "Repository 2 password",
+        "description": "Kopia server password."
+      },
+      "kopiaRepo3Label": {
+        "label": "Repository 3 name",
+        "description": "Shown on the tab button."
+      },
+      "kopiaRepo3Url": {
+        "label": "Repository 3 server URL",
+        "description": "For example http://kopia-server:51515"
+      },
+      "kopiaRepo3User": {
+        "label": "Repository 3 username",
+        "description": "Kopia server username."
+      },
+      "kopiaRepo3Pass": {
+        "label": "Repository 3 password",
+        "description": "Kopia server password."
+      },
+      "kopiaReposConfigFile": {
+        "label": "Repositories Config File Path",
+        "description": "Optional server-side JSON file path defining repos (overrides matching IDs when set)."
+      },
+      "kopiaRepo1Mode": {
+        "label": "Repository 1 connection source",
+        "description": "Use the fields below, or read them from a file."
+      },
+      "kopiaRepo1ConfigFile": {
+        "label": "Repository 1 config file",
+        "description": "Used in file mode. Place it in the plugin data folder."
+      },
+      "kopiaRepo2Mode": {
+        "label": "Repository 2 connection source",
+        "description": "Use the fields below, or read them from a file."
+      },
+      "kopiaRepo2ConfigFile": {
+        "label": "Repository 2 config file",
+        "description": "Used in file mode. Place it in the plugin data folder."
+      },
+      "kopiaRepo3Mode": {
+        "label": "Repository 3 connection source",
+        "description": "Use the fields below, or read them from a file."
+      },
+      "kopiaRepo3ConfigFile": {
+        "label": "Repository 3 config file",
+        "description": "Used in file mode. Place it in the plugin data folder."
+      },
+      "kopiaRepo1ReadOnly": {
+        "label": "Repository 1 is read-only",
+        "description": "Hide and refuse actions that change anything."
+      },
+      "kopiaRepo2ReadOnly": {
+        "label": "Repository 2 is read-only",
+        "description": "Hide and refuse actions that change anything."
+      },
+      "kopiaRepo3ReadOnly": {
+        "label": "Repository 3 is read-only",
+        "description": "Hide and refuse actions that change anything."
+      },
+      "mode": {
+        "manual": "Manual",
+        "file": "Config file"
+      },
+      "kopiaHostNames": {
+        "label": "Host names",
+        "description": "Optional. kopiahost=Folder/Name, separated by commas."
+      }
+    }
+  },
+  "nav": {
+    "kopiaBackups": "Kopia Backups"
+  }
+}

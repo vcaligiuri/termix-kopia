@@ -1,0 +1,266 @@
+{
+  "id": "kopia",
+  "name": "Kopia",
+  "version": "1.0.0",
+  "description": "Browse Kopia repositories through Kopia server instances.",
+  "author": {
+    "name": "Victor"
+  },
+  "license": "Apache-2.0",
+  "repository": "https://github.com/vcaligiuri/termix-kopia",
+  "docs": "https://github.com/vcaligiuri/termix-kopia",
+  "category": "Productivity",
+  "icon": "HardDrive",
+  "features": [
+    "View Kopia repository status",
+    "List existing snapshots",
+    "Trigger manual snapshots"
+  ],
+  "engine": {
+    "termix": ">=26.11.2-0",
+    "api": "^2.0.0"
+  },
+  "capabilities": [
+    "network:outbound",
+    "network:serve",
+    "ui:surface",
+    "files:own",
+    "secrets:own"
+  ],
+  "sandbox": {
+    "schedules": [],
+    "events": []
+  },
+  "contributes": {
+    "tabs": [
+      {
+        "id": "kopia",
+        "titleKey": "tab.title",
+        "icon": "HardDrive",
+        "openFrom": ["rail"]
+      }
+    ],
+    "permissions": [
+      {
+        "name": "use",
+        "titleKey": "permissions.use.title",
+        "descriptionKey": "permissions.use.description",
+        "defaultRoles": ["admin", "user"]
+      },
+      {
+        "name": "download",
+        "titleKey": "permissions.download.title",
+        "descriptionKey": "permissions.download.description",
+        "defaultRoles": ["admin"]
+      },
+      {
+        "name": "manage",
+        "titleKey": "permissions.manage.title",
+        "descriptionKey": "permissions.manage.description",
+        "defaultRoles": ["admin"]
+      }
+    ],
+    "settings": {
+      "admin": [
+        {
+          "key": "kopiaRepo1Label",
+          "type": "string",
+          "labelKey": "settings.admin.kopiaRepo1Label.label",
+          "descriptionKey": "settings.admin.kopiaRepo1Label.description",
+          "default": ""
+        },
+        {
+          "key": "kopiaRepo1Mode",
+          "type": "select",
+          "labelKey": "settings.admin.kopiaRepo1Mode.label",
+          "descriptionKey": "settings.admin.kopiaRepo1Mode.description",
+          "default": "manual",
+          "options": [
+            {
+              "value": "manual",
+              "labelKey": "settings.admin.mode.manual"
+            },
+            {
+              "value": "file",
+              "labelKey": "settings.admin.mode.file"
+            }
+          ]
+        },
+        {
+          "key": "kopiaRepo1Url",
+          "type": "string",
+          "labelKey": "settings.admin.kopiaRepo1Url.label",
+          "descriptionKey": "settings.admin.kopiaRepo1Url.description",
+          "default": ""
+        },
+        {
+          "key": "kopiaRepo1User",
+          "type": "string",
+          "labelKey": "settings.admin.kopiaRepo1User.label",
+          "descriptionKey": "settings.admin.kopiaRepo1User.description",
+          "default": ""
+        },
+        {
+          "key": "kopiaRepo1Pass",
+          "type": "secret",
+          "labelKey": "settings.admin.kopiaRepo1Pass.label",
+          "descriptionKey": "settings.admin.kopiaRepo1Pass.description",
+          "default": ""
+        },
+        {
+          "key": "kopiaRepo1ConfigFile",
+          "type": "string",
+          "labelKey": "settings.admin.kopiaRepo1ConfigFile.label",
+          "descriptionKey": "settings.admin.kopiaRepo1ConfigFile.description",
+          "default": ""
+        },
+        {
+          "key": "kopiaRepo1ReadOnly",
+          "type": "boolean",
+          "labelKey": "settings.admin.kopiaRepo1ReadOnly.label",
+          "descriptionKey": "settings.admin.kopiaRepo1ReadOnly.description",
+          "default": false
+        },
+        {
+          "key": "kopiaRepo2Label",
+          "type": "string",
+          "labelKey": "settings.admin.kopiaRepo2Label.label",
+          "descriptionKey": "settings.admin.kopiaRepo2Label.description",
+          "default": ""
+        },
+        {
+          "key": "kopiaRepo2Mode",
+          "type": "select",
+          "labelKey": "settings.admin.kopiaRepo2Mode.label",
+          "descriptionKey": "settings.admin.kopiaRepo2Mode.description",
+          "default": "manual",
+          "options": [
+            {
+              "value": "manual",
+              "labelKey": "settings.admin.mode.manual"
+            },
+            {
+              "value": "file",
+              "labelKey": "settings.admin.mode.file"
+            }
+          ]
+        },
+        {
+          "key": "kopiaRepo2Url",
+          "type": "string",
+          "labelKey": "settings.admin.kopiaRepo2Url.label",
+          "descriptionKey": "settings.admin.kopiaRepo2Url.description",
+          "default": ""
+        },
+        {
+          "key": "kopiaRepo2User",
+          "type": "string",
+          "labelKey": "settings.admin.kopiaRepo2User.label",
+          "descriptionKey": "settings.admin.kopiaRepo2User.description",
+          "default": ""
+        },
+        {
+          "key": "kopiaRepo2Pass",
+          "type": "secret",
+          "labelKey": "settings.admin.kopiaRepo2Pass.label",
+          "descriptionKey": "settings.admin.kopiaRepo2Pass.description",
+          "default": ""
+        },
+        {
+          "key": "kopiaRepo2ConfigFile",
+          "type": "string",
+          "labelKey": "settings.admin.kopiaRepo2ConfigFile.label",
+          "descriptionKey": "settings.admin.kopiaRepo2ConfigFile.description",
+          "default": ""
+        },
+        {
+          "key": "kopiaRepo2ReadOnly",
+          "type": "boolean",
+          "labelKey": "settings.admin.kopiaRepo2ReadOnly.label",
+          "descriptionKey": "settings.admin.kopiaRepo2ReadOnly.description",
+          "default": false
+        },
+        {
+          "key": "kopiaRepo3Label",
+          "type": "string",
+          "labelKey": "settings.admin.kopiaRepo3Label.label",
+          "descriptionKey": "settings.admin.kopiaRepo3Label.description",
+          "default": ""
+        },
+        {
+          "key": "kopiaRepo3Mode",
+          "type": "select",
+          "labelKey": "settings.admin.kopiaRepo3Mode.label",
+          "descriptionKey": "settings.admin.kopiaRepo3Mode.description",
+          "default": "manual",
+          "options": [
+            {
+              "value": "manual",
+              "labelKey": "settings.admin.mode.manual"
+            },
+            {
+              "value": "file",
+              "labelKey": "settings.admin.mode.file"
+            }
+          ]
+        },
+        {
+          "key": "kopiaRepo3Url",
+          "type": "string",
+          "labelKey": "settings.admin.kopiaRepo3Url.label",
+          "descriptionKey": "settings.admin.kopiaRepo3Url.description",
+          "default": ""
+        },
+        {
+          "key": "kopiaRepo3User",
+          "type": "string",
+          "labelKey": "settings.admin.kopiaRepo3User.label",
+          "descriptionKey": "settings.admin.kopiaRepo3User.description",
+          "default": ""
+        },
+        {
+          "key": "kopiaRepo3Pass",
+          "type": "secret",
+          "labelKey": "settings.admin.kopiaRepo3Pass.label",
+          "descriptionKey": "settings.admin.kopiaRepo3Pass.description",
+          "default": ""
+        },
+        {
+          "key": "kopiaRepo3ConfigFile",
+          "type": "string",
+          "labelKey": "settings.admin.kopiaRepo3ConfigFile.label",
+          "descriptionKey": "settings.admin.kopiaRepo3ConfigFile.description",
+          "default": ""
+        },
+        {
+          "key": "kopiaRepo3ReadOnly",
+          "type": "boolean",
+          "labelKey": "settings.admin.kopiaRepo3ReadOnly.label",
+          "descriptionKey": "settings.admin.kopiaRepo3ReadOnly.description",
+          "default": false
+        },
+        {
+          "key": "kopiaReposConfigFile",
+          "type": "string",
+          "labelKey": "settings.admin.kopiaReposConfigFile.label",
+          "descriptionKey": "settings.admin.kopiaReposConfigFile.description",
+          "default": ""
+        },
+        {
+          "key": "kopiaHostNames",
+          "type": "string",
+          "labelKey": "settings.admin.kopiaHostNames.label",
+          "descriptionKey": "settings.admin.kopiaHostNames.description",
+          "default": ""
+        }
+      ]
+    },
+    "mobile": {
+      "mode": "webview",
+      "views": ["kopia"],
+      "sizes": ["phone", "tablet"]
+    }
+  },
+  "locales": "locales",
+  "platforms": ["linux", "win32", "darwin"]
+}
