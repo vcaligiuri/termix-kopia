@@ -19,17 +19,12 @@
     },
     "GET /plugin-api/kopia/objects/:objectId/download": {
       "access": "user",
-      "permission": "kopia.use",
+      "permission": ["kopia.use", "kopia.download"],
       "note": "Downloads a file from a Kopia snapshot"
-    },
-    "POST /plugin-api/kopia/snapshot": {
-      "access": "user",
-      "permission": "kopia.use",
-      "note": "Triggers a Kopia snapshot"
     },
     "POST /plugin-api/kopia/snapshots/create": {
       "access": "user",
-      "permission": "kopia.use",
+      "permission": ["kopia.use", "kopia.manage"],
       "note": "Creates a new Kopia snapshot"
     },
     "GET /plugin-api/kopia/policy": {
@@ -44,13 +39,18 @@
     },
     "DELETE /plugin-api/kopia/mounts/:root": {
       "access": "user",
-      "permission": "kopia.use",
+      "permission": ["kopia.use", "kopia.manage"],
       "note": "Unmounts a Kopia snapshot or clears a stale ghost mount"
     },
     "POST /plugin-api/kopia/mounts": {
       "access": "user",
-      "permission": "kopia.use",
+      "permission": ["kopia.use", "kopia.manage"],
       "note": "Mounts a Kopia snapshot"
+    },
+    "GET /plugin-api/kopia/repos": {
+      "access": "user",
+      "permission": "kopia.use",
+      "note": "Lists configured repositories without passwords"
     }
   }
 }
